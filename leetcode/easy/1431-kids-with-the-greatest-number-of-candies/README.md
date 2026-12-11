@@ -58,9 +58,9 @@ Output: [true,false,true]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-11T15:26:03.836Z  
+**Runtime:** 1 ms (beats 99.28%)  
+**Memory:** 43.6 MB (beats 28.23%)  
+**Submitted:** 2026-12-11T15:26:09.637Z  
 
 ```java
 class Solution {
