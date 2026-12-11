@@ -44,9 +44,9 @@ Output: 1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 4 ms (beats 95.55%)  
-**Memory:** 77 MB (beats 32.26%)  
-**Submitted:** 2026-12-11T16:09:40.183Z  
+**Runtime:** 5 ms (beats 84.45%)  
+**Memory:** 76.4 MB (beats 95.79%)  
+**Submitted:** 2026-12-11T16:12:00.487Z  
 
 ```java
 class Solution {
