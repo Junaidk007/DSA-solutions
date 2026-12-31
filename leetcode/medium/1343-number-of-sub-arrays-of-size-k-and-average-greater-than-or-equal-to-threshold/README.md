@@ -4,10 +4,12 @@
 
 ## Problem
 
-Given an array of integers `arr` and two integers `k` and `threshold`, return  *the number of sub-arrays of size* `k` *and average greater than or equal to* `threshold`.
+Given an array of integers `arr` and two integers `k` and `threshold`, return *the number of sub-arrays of size* `k` *and average greater than or equal to* `threshold`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -30,38 +32,34 @@ Explanation: The first 6 sub-arrays of size 3 have averages greater than 5. Note
 
  **Constraints:** 
 
-- 1 <= arr.length <= 105
-- 1 <= arr[i] <= 104
-- 1 <= k <= arr.length
-- 0 <= threshold <= 104
+- `1 <= arr.length <= 105`
+- `1 <= arr[i] <= 104`
+- `1 <= k <= arr.length`
+- `0 <= threshold <= 104`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 87.88%)  
-**Memory:** 71.5 MB (beats 90.90%)  
-**Submitted:** 2026-10-19T15:59:12.080Z  
+**Runtime:** 3 ms (beats 94.88%)  
+**Memory:** 71.8 MB (beats 9.55%)  
+**Submitted:** 2026-12-31T10:14:20.127Z  
 
 ```java
 class Solution {
     public int numOfSubarrays(int[] arr, int k, int threshold) {
-        int start = 0;
-        double sum = 0;
+        int sum = 0;
+        int count = 0;
 
         for(int i = 0; i < k; i++) {
-            sum = sum + arr[i];
+            sum += arr[i];
         }
 
-        int count = sum / k >= threshold ? 1 : 0;
+        if(sum/k >= threshold) count++;
 
-        for(int end = k; end < arr.length; end++) {
-            start++;
+        for(int i = k; i < arr.length; i++) {
+            sum += arr[i] - arr[i - k];
 
-            sum = sum + arr[end] - arr[start - 1];
-
-            if(sum / k >= threshold) {
-                count++;
-            }
+            if(sum/k >= threshold) count++;
         }
 
         return count;
