@@ -48,9 +48,9 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.3 MB  
-**Submitted:** 2026-12-31T12:18:31.253Z  
+**Runtime:** 39 ms (beats 81.44%)  
+**Memory:** 47.4 MB (beats 42.04%)  
+**Submitted:** 2026-12-31T12:19:27.255Z  
 
 ```java
 class Solution {
@@ -60,14 +60,17 @@ class Solution {
 
         HashMap<Character, Integer> map = new HashMap<>();
 
-        for(int i = 0; i < s.length(); i++) {
-            if(!map.containsKey(s.charAt(i))) {
-                map.put(s.charAt(i), i);
-                maxLen = Math.max(maxLen, i - left + 1);
-            } else {
-                left = Math.max(left, map.get(s.charAt(i)) + 1);
-                map.put(s.charAt(i), i);
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (map.containsKey(ch)) {
+                left = Math.max(left, map.get(ch) + 1);
             }
+
+            map.put(ch, i);
+
+            maxLen = Math.max(maxLen, i - left + 1);
         }
 
         return maxLen;
