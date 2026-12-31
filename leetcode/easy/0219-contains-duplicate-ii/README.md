@@ -4,10 +4,12 @@
 
 ## Problem
 
-Given an integer array `nums` and an integer `k`, return `true`  *if there are two  **distinct indices*** `i` *and* `j` *in the array such that* `nums[i] == nums[j]` *and* `abs(i - j) <= k`.
+Given an integer array `nums` and an integer `k`, return `true` *if there are two **distinct indices*** `i` *and* `j` *in the array such that* `nums[i] == nums[j]` *and* `abs(i - j) <= k`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -36,30 +38,33 @@ Output: false
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -109 <= nums[i] <= 109
-- 0 <= k <= 105
+- `1 <= nums.length <= 105`
+- `-109 <= nums[i] <= 109`
+- `0 <= k <= 105`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 30 ms (beats 84.48%)  
-**Memory:** 124 MB (beats 57.57%)  
-**Submitted:** 2026-10-24T17:35:19.666Z  
+**Runtime:** 33 ms (beats 37.24%)  
+**Memory:** 105 MB (beats 69.00%)  
+**Submitted:** 2026-12-31T15:41:46.920Z  
 
 ```java
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
-        
-        HashMap<Integer, Integer> map = new HashMap<>();
+        HashSet<Integer> set = new HashSet<>();
 
         for(int i = 0; i < nums.length; i++) {
 
-            if(map.containsKey(nums[i]) && i - map.get(nums[i]) <= k) {
+            if(set.contains(nums[i])) {
                 return true;
             }
 
-            map.put(nums[i], i);
+            set.add(nums[i]);
+
+            while(set.size() > k) {
+                set.remove(nums[i - k]);
+            }
         }
 
         return false;
