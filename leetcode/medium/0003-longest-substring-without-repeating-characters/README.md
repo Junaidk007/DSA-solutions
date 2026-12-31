@@ -4,10 +4,12 @@
 
 ## Problem
 
-Given a string `s`, find the length of the  **longest**   **substring**  without duplicate characters.
+Given a string `s`, find the length of the **longest** **substring** without duplicate characters.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -40,35 +42,35 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 
  **Constraints:** 
 
-- 0 <= s.length <= 105
-- s consists of English letters, digits, symbols and spaces.
+- `0 <= s.length <= 105`
+- `s` consists of English letters, digits, symbols and spaces.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 42 ms (beats 72.72%)  
-**Memory:** 47.2 MB (beats 98.29%)  
-**Submitted:** 2026-10-19T05:19:07.050Z  
+**Runtime:** 0 ms  
+**Memory:** 42.3 MB  
+**Submitted:** 2026-12-31T12:18:31.253Z  
 
 ```java
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int low = 0;
-        int maxlen = 0;
-        HashMap<Character, Integer> mp = new HashMap<>();
+        int left = 0;
+        int maxLen = 0;
 
-        for(int high = 0; high < s.length(); high++) {
-            if(!mp.containsKey(s.charAt(high))) {
-                mp.put(s.charAt(high), high);
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for(int i = 0; i < s.length(); i++) {
+            if(!map.containsKey(s.charAt(i))) {
+                map.put(s.charAt(i), i);
+                maxLen = Math.max(maxLen, i - left + 1);
             } else {
-                low = Math.max(low, mp.get(s.charAt(high)) + 1);
-                mp.put(s.charAt(high), high);
+                left = Math.max(left, map.get(s.charAt(i)) + 1);
+                map.put(s.charAt(i), i);
             }
-
-            maxlen = Math.max(high - low + 1, maxlen);
         }
 
-        return maxlen;
+        return maxLen;
     }
 }
 ```
