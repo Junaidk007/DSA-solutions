@@ -5,14 +5,17 @@ class Solution {
 
         HashMap<Character, Integer> map = new HashMap<>();
 
-        for(int i = 0; i < s.length(); i++) {
-            if(!map.containsKey(s.charAt(i))) {
-                map.put(s.charAt(i), i);
-                maxLen = Math.max(maxLen, i - left + 1);
-            } else {
-                left = Math.max(left, map.get(s.charAt(i)) + 1);
-                map.put(s.charAt(i), i);
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            if (map.containsKey(ch)) {
+                left = Math.max(left, map.get(ch) + 1);
             }
+
+            map.put(ch, i);
+
+            maxLen = Math.max(maxLen, i - left + 1);
         }
 
         return maxLen;
