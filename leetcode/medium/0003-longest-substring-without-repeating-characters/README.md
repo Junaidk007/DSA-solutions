@@ -48,33 +48,33 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Java  
-**Runtime:** 64 ms (beats 55.42%)  
-**Memory:** 47.4 MB (beats 42.04%)  
-**Submitted:** 2026-12-31T12:43:01.751Z  
+**Runtime:** 66 ms (beats 49.91%)  
+**Memory:** 47.3 MB (beats 58.87%)  
+**Submitted:** 2027-01-02T04:04:35.695Z  
 
 ```java
-public class Solution {
+class Solution {
     public int lengthOfLongestSubstring(String s) {
-        HashSet<Character> set = new HashSet<>();
         int left = 0;
-        int maxLength = 0;
+        HashSet<Character> set = new HashSet<>();
+        int maxLen = 0;
+        
+        for(int i = 0; i < s.length(); i++) {
+            char curCh = s.charAt(i);
 
-        for (int right = 0; right < s.length(); right++) {
-            char currentChar = s.charAt(right);
-
-    
-            while (set.contains(currentChar)) {
+            while(set.contains(curCh)) {
                 set.remove(s.charAt(left));
                 left++;
             }
 
-            set.add(currentChar);
-            maxLength = Math.max(maxLength, right - left + 1);
+            set.add(curCh);
+
+            int currLen = i - left + 1;
+            maxLen = Math.max(maxLen, currLen);
         }
 
-        return maxLength;
+        return maxLen;
     }
-
 }
 ```
 
